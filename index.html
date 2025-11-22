@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping List App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>My Shopping Lists</h1>
+        </header>
+        
+        <main class="main-content">
+            <button class="btn btn-primary" id="add-list-btn">
+                <span>+</span> New List
+            </button>
+            
+            <div id="lists-container" class="lists-container">
+                <!-- Lists will be dynamically added here -->
+            </div>
+            
+            <div id="empty-state" class="empty-state">
+                <p>No shopping lists yet. Create your first list!</p>
+            </div>
+        </main>
+        
+        <!-- Share Modal -->
+        <div id="share-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="close-share-modal">&times;</span>
+                <h2>Share List</h2>
+                <p>Copy this link to share your list:</p>
+                <div class="share-url-container">
+                    <input type="text" id="share-url-input" readonly>
+                    <button class="btn btn-copy" id="copy-url-btn">Copy</button>
+                </div>
+                <div class="share-actions">
+                    <a id="share-whatsapp" class="btn btn-share" target="_blank">WhatsApp</a>
+                    <a id="share-email" class="btn btn-share" target="_blank">Email</a>
+                    <a id="share-sms" class="btn btn-share" target="_blank">Text</a>
+                </div>
+            </div>
+        </div>
+        
+        
+        <!-- New List Modal -->
+        <div id="new-list-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="close-new-list-modal">&times;</span>
+                <h2>Create New List</h2>
+                <div class="form-group">
+                    <label for="new-list-name-input">List Name:</label>
+                    <input 
+                        type="text" 
+                        id="new-list-name-input" 
+                        placeholder="Enter list name..."
+                        value="New List"
+                        class="form-input"
+                    >
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="create-list-btn">Create</button>
+                    <button class="btn btn-secondary" id="cancel-new-list-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Notification Toast -->
+        <div id="toast" class="toast"></div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
+
